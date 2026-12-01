@@ -14,7 +14,7 @@
       flag: function () {
         if (done) return;
         done = true; world.frozen = true; CQ.audio.win(); CQ.progress.complete('1', 3);
-        document.getElementById('status').textContent = 'Level complete!';
+        document.getElementById('status').textContent = CQI18N.t('level_complete');
       }
     } });
   }
@@ -53,8 +53,8 @@
     },
     draw: function (ctx) {
       world.draw(ctx);
-      CQ.text(ctx, 'Reach the flag!', 10, 8, { size: 13 });
-      if (done) CQ.overlay(ctx, 'Level complete!', ['You moved and jumped to the flag.', 'Jumps used: ' + jumps]);
+      CQ.text(ctx, CQI18N.t('reach_flag'), 10, 8, { size: 13 });
+      if (done) CQ.overlay(ctx, CQI18N.t('level_complete'), [CQI18N.t('ov_moved'), CQI18N.t('jumps_used', { n: jumps })]);
     }
   });
   bindSliders();

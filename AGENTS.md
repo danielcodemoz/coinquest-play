@@ -34,9 +34,15 @@ o que verificaste (saída do curl) e o que ficou por fazer.
 
 ## Handoff — Coin Quest Play (estado actual)
 - Site estático (sem build) com 5 mini-jogos canvas: `games/1..5-*.html`, home em `index.html`. Subdomínio `coinquest-play` (não mudar).
-- Código: `js/logic.js` (lógica pura, testável) · `js/levels.js` (níveis em texto) · `js/engine.js` (loop 60 Hz, teclado/toque, WebAudio, arte em código) · `js/world.js` (mundo partilhado) · `js/game1..5.js` (regras de cada nível) · `js/ui.js` (tema claro/escuro + cartão de controlos) · `js/home.js`.
+- Código: `js/i18n.js` (PT/EN) · `js/logic.js` (lógica pura, testável) · `js/levels.js` (níveis em texto) · `js/engine.js` (loop 60 Hz, teclado/toque, WebAudio, arte em código) · `js/world.js` (mundo partilhado) · `js/game1..5.js` (regras de cada nível) · `js/ui.js` (tema claro/escuro + cartão de controlos) · `js/home.js`.
 - Testes: `npm test` (corre `test/logic.test.js` e `test/engine.test.js`, sem dependências; o segundo simula o browser com `vm`).
 - Teclas do jogo só actuam com o foco no canvas/página (não em botões, sliders, links). Game over e bandeira no mesmo frame: game over ganha (um só resultado).
-- Painel "What you are learning" (inglês) está em cada `games/*.html`; progresso (estrelas) só em `localStorage`.
+- Idioma: **PT-MZ por defeito** (`<html lang="pt-MZ">`), botão PT/EN (`#lang`) que guarda a escolha em `localStorage` (`cq-lang`). Cada texto das páginas existe duas vezes (`data-l="pt"` / `data-l="en"`; o CSS mostra só um conforme o `lang`); textos desenhados por JS (canvas, estado, botão de som) estão em `js/i18n.js` (`CQI18N.t('chave')`). Ao acrescentar texto, escreve **as duas línguas** (o `npm test` verifica pares e chaves). Painel "O que estás a aprender" / "What you are learning" em cada `games/*.html`; progresso (estrelas) só em `localStorage`.
+- Toque e áudio: botões de toque seguem um dedo por botão e soltam-se ao perder o foco/esconder o separador; o áudio nunca lança erros (sem `AudioContext`, bloqueado ou a falhar → jogo continua mudo; botão mostra "Som: indisponível").
 - Ramo `claude/coinquest-minigames`, PR aberto para `main`; **não fazer merge** — o Daniel revê (merge em `main` publica o site). Ramos `claude/...` não accionam o auto-merge `codex/...`.
 - Por fazer / ideias: confirmar em telemóveis reais (toque e áudio), mais níveis, ligar aos links das lições GDevelop.
+
+## Estado / Próximos passos
+- **Feito (ramo `claude/pt-and-touch`):** português de Moçambique por defeito em home, controlos, painel de aprendizagem, textos do canvas e mensagens; alternância PT/EN simples (guardada em `localStorage`); `lang` actualizado; conteúdo das lições e regras dos jogos inalterados. Toque a 390 px verificado (botões 68/88 px, sem scroll horizontal); teclas do jogo continuam a ignorar botões/sliders/links; áudio falha com graça. `npm test` cobre `i18n`, páginas (pares PT/EN), áudio e toque.
+- **Por rever pelo Daniel:** revisão do PT-MZ (termos do GDevelop mantidos em inglês entre parênteses/aspas quando são nomes de acções); merge do PR (publica o site).
+- **Próximos passos:** testar em telemóveis reais (toque multi-dedo, áudio no iOS/Android); ligar às lições GDevelop; mais níveis.

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-MZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coin Quest Play · Willow Coding Club</title>
-<meta name="description" content="Five short mini-games to try each Coin Quest lesson before building it yourself in GDevelop.">
+<title data-pt="Coin Quest Play · Willow Coding Club" data-en="Coin Quest Play · Willow Coding Club">Coin Quest Play · Willow Coding Club</title>
+<meta name="description" content="Cinco mini-jogos curtos para experimentares cada lição do Coin Quest antes de a construíres tu mesmo no GDevelop.">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fbbf24' stroke='%23b45309' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='bold' text-anchor='middle' fill='%23b45309'%3EC%3C/text%3E%3C/svg%3E">
+<script>(function(){try{document.documentElement.lang=localStorage.getItem('cq-lang')==='en'?'en':'pt-MZ'}catch(e){}})()</script>
 <script>(function(){try{var t=localStorage.getItem('cq-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,62 +15,64 @@
 <div class="wrap">
   <div class="topbar">
     <span class="brand"><i aria-hidden="true"></i> Willow Coding Club</span>
-    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Theme</button>
+    <div class="actions"><button id="lang" class="btn ghost small" type="button" lang="en">EN</button>
+    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Tema</button></div>
   </div>
   <header class="hero">
     <h1>Coin Quest Play</h1>
-    <p>Try each lesson&rsquo;s mechanic here first. Then build it yourself in GDevelop.</p>
-    <div class="screen"><canvas id="banner" width="480" height="96" role="img" aria-label="Pixel hero running past coins, a slime and a flag"></canvas></div>
+    <p><span data-l="pt" lang="pt-MZ">Experimenta primeiro aqui a mecânica de cada lição. Depois constrói-a tu mesmo no GDevelop.</span><span data-l="en" lang="en">Try each lesson&rsquo;s mechanic here first. Then build it yourself in GDevelop.</span></p>
+    <div class="screen"><canvas id="banner" width="480" height="96" role="img" aria-label="Herói em pixéis a correr junto de moedas, um slime e uma bandeira" data-aria-pt="Herói em pixéis a correr junto de moedas, um slime e uma bandeira" data-aria-en="Pixel hero running past coins, a slime and a flag"></canvas></div>
     <div class="cta">
-      <a class="btn" href="games/1-move-jump.html">Start Level 1</a>
-      <a class="btn ghost" href="#controls">How to play</a>
+      <a class="btn" href="games/1-move-jump.html"><span data-l="pt" lang="pt-MZ">Começar o nível 1</span><span data-l="en" lang="en">Start Level 1</span></a>
+      <a class="btn ghost" href="#controls"><span data-l="pt" lang="pt-MZ">Como jogar</span><span data-l="en" lang="en">How to play</span></a>
     </div>
     <div class="progress" aria-live="polite">
-      <span id="prog-text">0 of 5 levels done</span>
+      <span id="prog-text">0 de 5 níveis concluídos</span>
       <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="prog"><div class="fill" id="prog-fill"></div></div>
     </div>
   </header>
 
-  <ol class="how" aria-label="How it works">
-    <li>Play the level and watch the <b>events</b> light up.</li>
-    <li>Read <b>What you are learning</b> next to the game.</li>
-    <li>Open GDevelop and build the same thing.</li>
+  <ol class="how" aria-label="Como funciona" data-aria-pt="Como funciona" data-aria-en="How it works">
+    <li><span data-l="pt" lang="pt-MZ">Joga o nível e vê os <b>eventos</b> a acenderem.</span><span data-l="en" lang="en">Play the level and watch the <b>events</b> light up.</span></li>
+    <li><span data-l="pt" lang="pt-MZ">Lê <b>O que estás a aprender</b> ao lado do jogo.</span><span data-l="en" lang="en">Read <b>What you are learning</b> next to the game.</span></li>
+    <li><span data-l="pt" lang="pt-MZ">Abre o GDevelop e constrói a mesma coisa.</span><span data-l="en" lang="en">Open GDevelop and build the same thing.</span></li>
   </ol>
 
-  <h2 class="sec">Levels</h2>
+  <h2 class="sec"><span data-l="pt" lang="pt-MZ">Níveis</span><span data-l="en" lang="en">Levels</span></h2>
   <ul class="levels">
-    <li class="card" id="card1"><span class="done-badge">Done</span>
-      <div class="top"><canvas id="ic1" width="48" height="48" aria-hidden="true"></canvas><div><div class="num">Level 1</div><h3>Move &amp; Jump</h3></div></div>
-      <p>Run and jump to the flag. Change gravity and jump speed live.</p>
-      <div class="tags"><span class="tag">Events</span><span class="tag">Conditions</span><span class="tag">Actions</span></div>
-      <div class="foot"><span class="stars" id="stars1"></span><a class="btn" href="games/1-move-jump.html">Play</a></div></li>
-    <li class="card" id="card2"><span class="done-badge">Done</span>
-      <div class="top"><canvas id="ic2" width="48" height="48" aria-hidden="true"></canvas><div><div class="num">Level 2</div><h3>Coins &amp; Score</h3></div></div>
-      <p>Collect all the coins and watch the Score variable grow.</p>
-      <div class="tags"><span class="tag">Variables</span><span class="tag">Collisions</span><span class="tag">Object count</span></div>
-      <div class="foot"><span class="stars" id="stars2"></span><a class="btn" href="games/2-coins-score.html">Play</a></div></li>
-    <li class="card" id="card3"><span class="done-badge">Done</span>
-      <div class="top"><canvas id="ic3" width="48" height="48" aria-hidden="true"></canvas><div><div class="num">Level 3</div><h3>Enemies &amp; Lives</h3></div></div>
-      <p>Stomp slimes from above, but lose a heart if they touch you.</p>
-      <div class="tags"><span class="tag">Lives variable</span><span class="tag">Sub-events</span><span class="tag">Timers</span></div>
-      <div class="foot"><span class="stars" id="stars3"></span><a class="btn" href="games/3-enemies-lives.html">Play</a></div></li>
-    <li class="card" id="card4"><span class="done-badge">Done</span>
-      <div class="top"><canvas id="ic4" width="48" height="48" aria-hidden="true"></canvas><div><div class="num">Level 4</div><h3>Moving Platforms &amp; Timer</h3></div></div>
-      <p>Ride moving planks across the pits before the clock hits zero.</p>
-      <div class="tags"><span class="tag">Platform behavior</span><span class="tag">Tween</span><span class="tag">Scene timer</span></div>
-      <div class="foot"><span class="stars" id="stars4"></span><a class="btn" href="games/4-platforms-timer.html">Play</a></div></li>
-    <li class="card" id="card5"><span class="done-badge">Done</span>
-      <div class="top"><canvas id="ic5" width="48" height="48" aria-hidden="true"></canvas><div><div class="num">Level 5</div><h3>Menu, Sounds &amp; Win</h3></div></div>
-      <p>Menu scene, generated sounds, music and a win screen with stars.</p>
-      <div class="tags"><span class="tag">Scenes</span><span class="tag">Sounds</span><span class="tag">Global variables</span></div>
-      <div class="foot"><span class="stars" id="stars5"></span><a class="btn" href="games/5-menu-sounds-win.html">Play</a></div></li>
+    <li class="card" id="card1"><span class="done-badge"><span data-l="pt" lang="pt-MZ">Feito</span><span data-l="en" lang="en">Done</span></span>
+      <div class="top"><canvas id="ic1" width="48" height="48" aria-hidden="true"></canvas><div><div class="num"><span data-l="pt" lang="pt-MZ">Nível 1</span><span data-l="en" lang="en">Level 1</span></div><h3><span data-l="pt" lang="pt-MZ">Mover e Saltar</span><span data-l="en" lang="en">Move &amp; Jump</span></h3></div></div>
+      <p><span data-l="pt" lang="pt-MZ">Corre e salta até à bandeira. Muda a gravidade e a velocidade do salto em directo.</span><span data-l="en" lang="en">Run and jump to the flag. Change gravity and jump speed live.</span></p>
+      <div class="tags"><span class="tag"><span data-l="pt" lang="pt-MZ">Eventos</span><span data-l="en" lang="en">Events</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Condições</span><span data-l="en" lang="en">Conditions</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Acções</span><span data-l="en" lang="en">Actions</span></span></div>
+      <div class="foot"><span class="stars" id="stars1"></span><a class="btn" href="games/1-move-jump.html"><span data-l="pt" lang="pt-MZ">Jogar</span><span data-l="en" lang="en">Play</span></a></div></li>
+    <li class="card" id="card2"><span class="done-badge"><span data-l="pt" lang="pt-MZ">Feito</span><span data-l="en" lang="en">Done</span></span>
+      <div class="top"><canvas id="ic2" width="48" height="48" aria-hidden="true"></canvas><div><div class="num"><span data-l="pt" lang="pt-MZ">Nível 2</span><span data-l="en" lang="en">Level 2</span></div><h3><span data-l="pt" lang="pt-MZ">Moedas e Pontuação</span><span data-l="en" lang="en">Coins &amp; Score</span></h3></div></div>
+      <p><span data-l="pt" lang="pt-MZ">Recolhe todas as moedas e vê a variável Score a crescer.</span><span data-l="en" lang="en">Collect all the coins and watch the Score variable grow.</span></p>
+      <div class="tags"><span class="tag"><span data-l="pt" lang="pt-MZ">Variáveis</span><span data-l="en" lang="en">Variables</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Colisões</span><span data-l="en" lang="en">Collisions</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Contagem de objectos</span><span data-l="en" lang="en">Object count</span></span></div>
+      <div class="foot"><span class="stars" id="stars2"></span><a class="btn" href="games/2-coins-score.html"><span data-l="pt" lang="pt-MZ">Jogar</span><span data-l="en" lang="en">Play</span></a></div></li>
+    <li class="card" id="card3"><span class="done-badge"><span data-l="pt" lang="pt-MZ">Feito</span><span data-l="en" lang="en">Done</span></span>
+      <div class="top"><canvas id="ic3" width="48" height="48" aria-hidden="true"></canvas><div><div class="num"><span data-l="pt" lang="pt-MZ">Nível 3</span><span data-l="en" lang="en">Level 3</span></div><h3><span data-l="pt" lang="pt-MZ">Inimigos e Vidas</span><span data-l="en" lang="en">Enemies &amp; Lives</span></h3></div></div>
+      <p><span data-l="pt" lang="pt-MZ">Pisa os slimes por cima, mas perdes um coração se te tocarem.</span><span data-l="en" lang="en">Stomp slimes from above, but lose a heart if they touch you.</span></p>
+      <div class="tags"><span class="tag"><span data-l="pt" lang="pt-MZ">Variável de vidas</span><span data-l="en" lang="en">Lives variable</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Subeventos</span><span data-l="en" lang="en">Sub-events</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Temporizadores</span><span data-l="en" lang="en">Timers</span></span></div>
+      <div class="foot"><span class="stars" id="stars3"></span><a class="btn" href="games/3-enemies-lives.html"><span data-l="pt" lang="pt-MZ">Jogar</span><span data-l="en" lang="en">Play</span></a></div></li>
+    <li class="card" id="card4"><span class="done-badge"><span data-l="pt" lang="pt-MZ">Feito</span><span data-l="en" lang="en">Done</span></span>
+      <div class="top"><canvas id="ic4" width="48" height="48" aria-hidden="true"></canvas><div><div class="num"><span data-l="pt" lang="pt-MZ">Nível 4</span><span data-l="en" lang="en">Level 4</span></div><h3><span data-l="pt" lang="pt-MZ">Plataformas Móveis e Cronómetro</span><span data-l="en" lang="en">Moving Platforms &amp; Timer</span></h3></div></div>
+      <p><span data-l="pt" lang="pt-MZ">Anda em tábuas móveis por cima dos buracos antes de o relógio chegar a zero.</span><span data-l="en" lang="en">Ride moving planks across the pits before the clock hits zero.</span></p>
+      <div class="tags"><span class="tag"><span data-l="pt" lang="pt-MZ">Comportamento Platform</span><span data-l="en" lang="en">Platform behavior</span></span><span class="tag">Tween</span><span class="tag"><span data-l="pt" lang="pt-MZ">Temporizador de cena</span><span data-l="en" lang="en">Scene timer</span></span></div>
+      <div class="foot"><span class="stars" id="stars4"></span><a class="btn" href="games/4-platforms-timer.html"><span data-l="pt" lang="pt-MZ">Jogar</span><span data-l="en" lang="en">Play</span></a></div></li>
+    <li class="card" id="card5"><span class="done-badge"><span data-l="pt" lang="pt-MZ">Feito</span><span data-l="en" lang="en">Done</span></span>
+      <div class="top"><canvas id="ic5" width="48" height="48" aria-hidden="true"></canvas><div><div class="num"><span data-l="pt" lang="pt-MZ">Nível 5</span><span data-l="en" lang="en">Level 5</span></div><h3><span data-l="pt" lang="pt-MZ">Menu, Sons e Vitória</span><span data-l="en" lang="en">Menu, Sounds &amp; Win</span></h3></div></div>
+      <p><span data-l="pt" lang="pt-MZ">Cena de menu, sons gerados, música e um ecrã de vitória com estrelas.</span><span data-l="en" lang="en">Menu scene, generated sounds, music and a win screen with stars.</span></p>
+      <div class="tags"><span class="tag"><span data-l="pt" lang="pt-MZ">Cenas</span><span data-l="en" lang="en">Scenes</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Sons</span><span data-l="en" lang="en">Sounds</span></span><span class="tag"><span data-l="pt" lang="pt-MZ">Variáveis globais</span><span data-l="en" lang="en">Global variables</span></span></div>
+      <div class="foot"><span class="stars" id="stars5"></span><a class="btn" href="games/5-menu-sounds-win.html"><span data-l="pt" lang="pt-MZ">Jogar</span><span data-l="en" lang="en">Play</span></a></div></li>
   </ul>
 
-  <h2 class="sec" id="controls">How to play</h2>
-  <div data-controls data-note="Tip: hold jump longer for a higher jump, tap it for a small hop. Keys work while the game screen is selected."></div>
+  <h2 class="sec" id="controls"><span data-l="pt" lang="pt-MZ">Como jogar</span><span data-l="en" lang="en">How to play</span></h2>
+  <div data-controls data-note-pt="Dica: mantém o salto premido para saltar mais alto, toca de leve para um pequeno salto. As teclas funcionam enquanto o ecrã do jogo estiver seleccionado." data-note-en="Tip: hold jump longer for a higher jump, tap it for a small hop. Keys work while the game screen is selected."></div>
 
-  <footer>Made for the Willow Coding Club. Art and sounds are drawn and generated in code.<br>Your stars are saved only in this browser. No accounts, no tracking.</footer>
+  <footer><span data-l="pt" lang="pt-MZ">Feito para o Willow Coding Club. A arte e os sons são desenhados e gerados por código.</span><span data-l="en" lang="en">Made for the Willow Coding Club. Art and sounds are drawn and generated in code.</span><br><span data-l="pt" lang="pt-MZ">As tuas estrelas ficam guardadas só neste navegador. Sem contas, sem rastreio.</span><span data-l="en" lang="en">Your stars are saved only in this browser. No accounts, no tracking.</span></footer>
 </div>
+<script src="js/i18n.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/home.js"></script>

@@ -1,54 +1,86 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-MZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Level 5: Menu, Sounds &amp; Win Screen · Coin Quest Play</title>
-<meta name="description" content="Put it all together with scenes and sound. A Coin Quest mini-game for the Willow Coding Club.">
+<title data-pt="Nível 5: Menu, Sons e Ecrã de Vitória · Coin Quest Play" data-en="Level 5: Menu, Sounds &amp; Win Screen · Coin Quest Play">Nível 5: Menu, Sons e Ecrã de Vitória · Coin Quest Play</title>
+<meta name="description" content="Junta tudo: cenas, sons, música e um ecrã de vitória com estrelas. Um mini-jogo Coin Quest do Willow Coding Club.">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fbbf24' stroke='%23b45309' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='bold' text-anchor='middle' fill='%23b45309'%3EC%3C/text%3E%3C/svg%3E">
+<script>(function(){try{document.documentElement.lang=localStorage.getItem('cq-lang')==='en'?'en':'pt-MZ'}catch(e){}})()</script>
 <script>(function(){try{var t=localStorage.getItem('cq-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="../index.html">&larr; All levels</a>
+  <a class="back" href="../index.html">&larr; <span data-l="pt" lang="pt-MZ">Todos os níveis</span><span data-l="en" lang="en">All levels</span></a>
   <div class="actions">
-    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Theme</button>
-    <button id="mute" class="btn ghost small" type="button" aria-pressed="false">Sound: On</button>
-    <button id="restart" class="btn small" type="button">Restart</button>
+    <button id="lang" class="btn ghost small" type="button" lang="en">EN</button>
+    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Tema</button>
+    <button id="mute" class="btn ghost small" type="button" aria-pressed="false">Som: ligado</button>
+    <button id="restart" class="btn small" type="button"><span data-l="pt" lang="pt-MZ">Reiniciar</span><span data-l="en" lang="en">Restart</span></button>
   </div>
-  <h1><span class="lv">Level 5</span> Menu, Sounds &amp; Win Screen</h1>
+  <h1><span class="lv"><span data-l="pt" lang="pt-MZ">Nível 5</span><span data-l="en" lang="en">Level 5</span></span> <span data-l="pt" lang="pt-MZ">Menu, Sons e Ecrã de Vitória</span><span data-l="en" lang="en">Menu, Sounds &amp; Win Screen</span></h1>
 </header>
 <main class="layout">
-  <section class="stage" aria-label="Game">
-    <div class="canvas-wrap"><canvas id="game" width="480" height="272" tabindex="0" role="application" aria-label="Coin Quest level 5: Put it all together with scenes and sound. Click the game, then use the keyboard."></canvas></div>
-    <div class="touch" aria-label="Touch controls">
-      <div class="pad"><button class="tbtn" type="button" data-act="left" aria-label="Move left">&larr;</button><button class="tbtn" type="button" data-act="right" aria-label="Move right">&rarr;</button></div>
-      <button class="tbtn jump" type="button" data-act="jump" aria-label="Jump or start">JUMP / START</button>
+  <section class="stage" aria-label="Jogo" data-aria-pt="Jogo" data-aria-en="Game">
+    <div class="canvas-wrap"><canvas id="game" width="480" height="272" tabindex="0" role="application" aria-label="Coin Quest nível 5: junta tudo com cenas e som. Clica no jogo e usa o teclado." data-aria-pt="Coin Quest nível 5: junta tudo com cenas e som. Clica no jogo e usa o teclado." data-aria-en="Coin Quest level 5: Put it all together with scenes and sound. Click the game, then use the keyboard."></canvas></div>
+    <div class="touch" aria-label="Controlos de toque" data-aria-pt="Controlos de toque" data-aria-en="Touch controls">
+      <div class="pad"><button class="tbtn" type="button" data-act="left" aria-label="Mover para a esquerda" data-aria-pt="Mover para a esquerda" data-aria-en="Move left">&larr;</button><button class="tbtn" type="button" data-act="right" aria-label="Mover para a direita" data-aria-pt="Mover para a direita" data-aria-en="Move right">&rarr;</button></div>
+      <button class="tbtn jump" type="button" data-act="jump" aria-label="Saltar ou iniciar" data-aria-pt="Saltar ou iniciar" data-aria-en="Jump or start"><span data-l="pt" lang="pt-MZ">SALTAR / INICIAR</span><span data-l="en" lang="en">JUMP / START</span></button>
     </div>
     <div id="live" class="live" aria-hidden="true"></div>
-    <div data-controls data-variant="compact" data-start="true" data-note="Keys work while the game screen is selected: click it if they stop responding."></div>
+    <div data-controls data-variant="compact" data-start="true" data-note-pt="As teclas funcionam enquanto o ecrã do jogo estiver seleccionado: clica nele se deixarem de responder." data-note-en="Keys work while the game screen is selected: click it if they stop responding."></div>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
   </section>
   <aside class="learn" aria-labelledby="learn-h">
-    <h2 id="learn-h">What you are learning</h2>
+    <h2 id="learn-h"><span data-l="pt" lang="pt-MZ">O que estás a aprender</span><span data-l="en" lang="en">What you are learning</span></h2>
+    <div data-l="pt" lang="pt-MZ">
+<p>Um jogo acabado tem mais de uma <b>cena</b>: um Menu, o Jogo, e um ecrã de Vitória ou de Fim de jogo. Os sons fazem cada acção sentir-se bem. Tudo aqui, arte e áudio, é gerado por código.</p>
+</div>
+<div data-l="en" lang="en">
     <p>A finished game has more than one <b>scene</b>: a Menu, the Game, and a Win or Game Over screen. Sounds make every action feel good. Everything here, art and audio, is generated by code.</p>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>Cenas (eventos)</h3><ul class="events">
+<li class="event" data-ev="menu"><span class="chip c">Condição</span>Cena Menu: botão Iniciar clicado (ou Enter premido)<br><span class="chip a">Acção</span>Mudar para a cena &ldquo;Game&rdquo;</li>
+<li class="event" data-ev="play"><span class="chip c">Condição</span>Cena Game: tecla de salto premida / moeda recolhida / jogador ferido<br><span class="chip a">Acção</span>Tocar um som &middot; Tocar música no início da cena</li>
+<li class="event" data-ev="win"><span class="chip c">Condição</span>O jogador colide com a Flag<br><span class="chip a">Acção</span>Somar o bónus de tempo &middot; Mudar para a cena &ldquo;Win&rdquo; (o Score fica numa <span class="chip v">variável global</span>)</li>
+<li class="event" data-ev="lose"><span class="chip c">Condição</span>Lives &le; 0 OU TimeLeft &le; 0<br><span class="chip a">Acção</span>Mudar para a cena &ldquo;Game Over&rdquo;</li></ul>
+</div>
+<div data-l="en" lang="en">
 <h3>Scenes (events)</h3><ul class="events">
 <li class="event" data-ev="menu"><span class="chip c">Condition</span>Menu scene: Start button clicked (or Enter pressed)<br><span class="chip a">Action</span>Change scene to &ldquo;Game&rdquo;</li>
 <li class="event" data-ev="play"><span class="chip c">Condition</span>Game scene: Jump key pressed / coin collected / Player hurt<br><span class="chip a">Action</span>Play sound &middot; Play music at scene start</li>
 <li class="event" data-ev="win"><span class="chip c">Condition</span>Player collides with Flag<br><span class="chip a">Action</span>Add time bonus &middot; Change scene to &ldquo;Win&rdquo; (Score stays in a <span class="chip v">global variable</span>)</li>
 <li class="event" data-ev="lose"><span class="chip c">Condition</span>Lives &le; 0 OR TimeLeft &le; 0<br><span class="chip a">Action</span>Change scene to &ldquo;Game Over&rdquo;</li></ul>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>Variáveis</h3><p>A variável <b>scene</b> aqui representa &ldquo;que cena está a correr&rdquo;. No GDevelop, as <b>variáveis globais</b> mantêm o Score vivo quando mudas de cena.</p>
+</div>
+<div data-l="en" lang="en">
 <h3>Variables</h3><p>The variable <b>scene</b> here stands for &ldquo;which scene is running&rdquo;. In GDevelop, <b>global variables</b> keep the Score alive when you change scenes.</p>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>A tua vez no GDevelop</h3>
+<ul>
+<li>Faz 3 cenas: Menu, Game, Win. Adiciona um sprite de botão e um evento de clique/toque.</li>
+<li>Adiciona sons com a acção &ldquo;Play a sound&rdquo; (tocar um som): salto, moeda, dano, vitória.</li>
+<li>Repete uma faixa de música com &ldquo;Play a music&rdquo; (tocar uma música); adiciona um botão de som ligado/desligado.</li>
+<li>Mostra estrelas: 1 por ganhar, +1 por todas as moedas, +1 por não perder vidas.</li></ul>
+</div>
+<div data-l="en" lang="en">
 <h3>Your turn in GDevelop</h3><ul>
 <li>Make 3 scenes: Menu, Game, Win. Add a button sprite and a click/touch event.</li>
 <li>Add sounds with the action &ldquo;Play a sound&rdquo; (jump, coin, hurt, win).</li>
 <li>Loop a music track with &ldquo;Play a music&rdquo;; add a Sound on/off button.</li>
 <li>Show stars: 1 for winning, +1 all coins, +1 no lives lost.</li></ul>
+</div>
   </aside>
 </main>
 <script src="../js/logic.js"></script>
 <script src="../js/levels.js"></script>
+<script src="../js/i18n.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/world.js"></script>
 <script src="../js/ui.js"></script>

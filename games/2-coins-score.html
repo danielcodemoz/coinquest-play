@@ -1,54 +1,86 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-MZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Level 2: Coins &amp; Score · Coin Quest Play</title>
-<meta name="description" content="Collect every coin and watch your score grow. A Coin Quest mini-game for the Willow Coding Club.">
+<title data-pt="Nível 2: Moedas e Pontuação · Coin Quest Play" data-en="Level 2: Coins &amp; Score · Coin Quest Play">Nível 2: Moedas e Pontuação · Coin Quest Play</title>
+<meta name="description" content="Recolhe todas as moedas e vê a pontuação a subir. Um mini-jogo Coin Quest do Willow Coding Club.">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fbbf24' stroke='%23b45309' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='bold' text-anchor='middle' fill='%23b45309'%3EC%3C/text%3E%3C/svg%3E">
+<script>(function(){try{document.documentElement.lang=localStorage.getItem('cq-lang')==='en'?'en':'pt-MZ'}catch(e){}})()</script>
 <script>(function(){try{var t=localStorage.getItem('cq-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="../index.html">&larr; All levels</a>
+  <a class="back" href="../index.html">&larr; <span data-l="pt" lang="pt-MZ">Todos os níveis</span><span data-l="en" lang="en">All levels</span></a>
   <div class="actions">
-    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Theme</button>
-    <button id="mute" class="btn ghost small" type="button" aria-pressed="false">Sound: On</button>
-    <button id="restart" class="btn small" type="button">Restart</button>
+    <button id="lang" class="btn ghost small" type="button" lang="en">EN</button>
+    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Tema</button>
+    <button id="mute" class="btn ghost small" type="button" aria-pressed="false">Som: ligado</button>
+    <button id="restart" class="btn small" type="button"><span data-l="pt" lang="pt-MZ">Reiniciar</span><span data-l="en" lang="en">Restart</span></button>
   </div>
-  <h1><span class="lv">Level 2</span> Coins &amp; Score</h1>
+  <h1><span class="lv"><span data-l="pt" lang="pt-MZ">Nível 2</span><span data-l="en" lang="en">Level 2</span></span> <span data-l="pt" lang="pt-MZ">Moedas e Pontuação</span><span data-l="en" lang="en">Coins &amp; Score</span></h1>
 </header>
 <main class="layout">
-  <section class="stage" aria-label="Game">
-    <div class="canvas-wrap"><canvas id="game" width="480" height="272" tabindex="0" role="application" aria-label="Coin Quest level 2: Collect every coin and watch your score grow. Click the game, then use the keyboard."></canvas></div>
-    <div class="touch" aria-label="Touch controls">
-      <div class="pad"><button class="tbtn" type="button" data-act="left" aria-label="Move left">&larr;</button><button class="tbtn" type="button" data-act="right" aria-label="Move right">&rarr;</button></div>
-      <button class="tbtn jump" type="button" data-act="jump" aria-label="Jump">JUMP</button>
+  <section class="stage" aria-label="Jogo" data-aria-pt="Jogo" data-aria-en="Game">
+    <div class="canvas-wrap"><canvas id="game" width="480" height="272" tabindex="0" role="application" aria-label="Coin Quest nível 2: recolhe todas as moedas e vê a pontuação a subir. Clica no jogo e usa o teclado." data-aria-pt="Coin Quest nível 2: recolhe todas as moedas e vê a pontuação a subir. Clica no jogo e usa o teclado." data-aria-en="Coin Quest level 2: Collect every coin and watch your score grow. Click the game, then use the keyboard."></canvas></div>
+    <div class="touch" aria-label="Controlos de toque" data-aria-pt="Controlos de toque" data-aria-en="Touch controls">
+      <div class="pad"><button class="tbtn" type="button" data-act="left" aria-label="Mover para a esquerda" data-aria-pt="Mover para a esquerda" data-aria-en="Move left">&larr;</button><button class="tbtn" type="button" data-act="right" aria-label="Mover para a direita" data-aria-pt="Mover para a direita" data-aria-en="Move right">&rarr;</button></div>
+      <button class="tbtn jump" type="button" data-act="jump" aria-label="Saltar" data-aria-pt="Saltar" data-aria-en="Jump"><span data-l="pt" lang="pt-MZ">SALTAR</span><span data-l="en" lang="en">JUMP</span></button>
     </div>
     <div id="live" class="live" aria-hidden="true"></div>
-    <div data-controls data-variant="compact" data-note="Collect every coin to win. Keys work while the game screen is selected: click it if they stop responding."></div>
+    <div data-controls data-variant="compact" data-note-pt="Recolhe todas as moedas para ganhar. As teclas funcionam enquanto o ecrã do jogo estiver seleccionado: clica nele se deixarem de responder." data-note-en="Collect every coin to win. Keys work while the game screen is selected: click it if they stop responding."></div>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
   </section>
   <aside class="learn" aria-labelledby="learn-h">
-    <h2 id="learn-h">What you are learning</h2>
+    <h2 id="learn-h"><span data-l="pt" lang="pt-MZ">O que estás a aprender</span><span data-l="en" lang="en">What you are learning</span></h2>
+    <div data-l="pt" lang="pt-MZ">
+<p>Uma <b>variável</b> é uma caixa com nome que guarda um valor. Aqui o <b>Score</b> (pontuação) sobe 10 sempre que se recolhe uma moeda.</p>
+</div>
+<div data-l="en" lang="en">
     <p>A <b>variable</b> is a named box that remembers a value. Here <b>Score</b> goes up by 10 every time a coin is collected.</p>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>Eventos</h3><ul class="events">
+<li class="event" data-ev="touch"><span class="chip c">Condição</span>O jogador colide com a Coin (moeda)<br><span class="chip a">Acção</span>Apagar a Coin &middot; Tocar o som da moeda</li>
+<li class="event" data-ev="score"><span class="chip c">Condição</span>O mesmo evento, a acção seguinte<br><span class="chip a">Acção</span>Somar 10 à variável <span class="chip v">Score</span></li>
+<li class="event" data-ev="win"><span class="chip c">Condição</span>Número de objectos Coin = 0<br><span class="chip a">Acção</span>Mostrar a mensagem de vitória</li></ul>
+</div>
+<div data-l="en" lang="en">
 <h3>Events</h3><ul class="events">
 <li class="event" data-ev="touch"><span class="chip c">Condition</span>Player collides with Coin<br><span class="chip a">Action</span>Delete Coin &middot; Play coin sound</li>
 <li class="event" data-ev="score"><span class="chip c">Condition</span>Same event, next action<br><span class="chip a">Action</span>Add 10 to variable <span class="chip v">Score</span></li>
 <li class="event" data-ev="win"><span class="chip c">Condition</span>Number of Coin objects = 0<br><span class="chip a">Action</span>Show the win message</li></ul>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>Variáveis</h3><p><b>Score</b> é um número que alteras com a acção &ldquo;Add to a variable&rdquo; (somar a uma variável). <b>coinsLeft</b> é a <i>contagem de objectos</i> Coin &mdash; o GDevelop consegue contar objectos por ti.</p>
+</div>
+<div data-l="en" lang="en">
 <h3>Variables</h3><p><b>Score</b> is a number you change with the action &ldquo;Add to a variable&rdquo;. <b>coinsLeft</b> is the <i>object count</i> of Coin &mdash; GDevelop can count objects for you.</p>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>A tua vez no GDevelop</h3>
+<ul>
+<li>Cria uma variável de cena <b>Score</b> = 0.</li>
+<li>Adiciona um sprite Coin e copia-o pelo nível.</li>
+<li>Evento: Player collides with Coin &rarr; apagar a Coin, somar 10 ao Score, tocar um som.</li>
+<li>Mostra-o com um objecto Text: <code>"Score: " + ToString(Variable(Score))</code></li>
+<li>Extra: dá às moedas douradas uma variável de objecto <b>value</b> = 50.</li></ul>
+</div>
+<div data-l="en" lang="en">
 <h3>Your turn in GDevelop</h3><ul>
 <li>Create a scene variable <b>Score</b> = 0.</li>
 <li>Add a Coin sprite and copy it around the level.</li>
 <li>Event: Player collides with Coin &rarr; Delete Coin, add 10 to Score, play a sound.</li>
 <li>Show it with a Text object: <code>"Score: " + ToString(Variable(Score))</code></li>
 <li>Bonus: give golden coins an object variable <b>value</b> = 50.</li></ul>
+</div>
   </aside>
 </main>
 <script src="../js/logic.js"></script>
 <script src="../js/levels.js"></script>
+<script src="../js/i18n.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/world.js"></script>
 <script src="../js/ui.js"></script>

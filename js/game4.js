@@ -23,7 +23,7 @@
         state.bonus = L.timeBonus(state.timeLeft); L.addScore(state, state.bonus);
         CQ.audio.win();
         CQ.progress.complete('4', L.starRating(state.coins, state.totalCoins, state.timeLeft >= 15 ? 1 : 0, 1));
-        document.getElementById('status').textContent = 'Level complete!';
+        document.getElementById('status').textContent = CQI18N.t('level_complete');
       }
     } });
     state.totalCoins = world.coins.length;
@@ -31,7 +31,7 @@
 
   function timeUp() {
     done = true; result = 'lose'; world.frozen = true; CQ.audio.lose();
-    document.getElementById('status').textContent = "Time's up";
+    document.getElementById('status').textContent = CQI18N.t('times_up_msg');
   }
 
   CQ.boot({
@@ -64,8 +64,8 @@
       CQ.hud.score(ctx, state.score, 10, 8);
       CQ.hud.coins(ctx, state.coins, state.totalCoins, 10, 28);
       if (done && result === 'win')
-        CQ.overlay(ctx, 'Made it!', ['Time left: ' + L.formatTime(state.timeLeft) + '  (bonus ' + state.bonus + ')', 'Score: ' + state.score]);
-      else if (done) CQ.overlay(ctx, "Time's up!", ['Score: ' + state.score, 'Ride the platforms and do not fall!']);
+        CQ.overlay(ctx, CQI18N.t('made_it'), [CQI18N.t('time_bonus', { t: L.formatTime(state.timeLeft), b: state.bonus }), CQI18N.t('score_n', { n: state.score })]);
+      else if (done) CQ.overlay(ctx, CQI18N.t('times_up'), [CQI18N.t('score_n', { n: state.score }), CQI18N.t('ride_hint')]);
     }
   });
 })();
