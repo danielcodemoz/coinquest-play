@@ -1,60 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-MZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Level 1: Move &amp; Jump · Coin Quest Play</title>
-<meta name="description" content="Run, jump and reach the flag. A Coin Quest mini-game for the Willow Coding Club.">
+<title data-pt="Nível 1: Mover e Saltar · Coin Quest Play" data-en="Level 1: Move &amp; Jump · Coin Quest Play">Nível 1: Mover e Saltar · Coin Quest Play</title>
+<meta name="description" content="Corre, salta e chega à bandeira. Um mini-jogo Coin Quest do Willow Coding Club.">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fbbf24' stroke='%23b45309' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='bold' text-anchor='middle' fill='%23b45309'%3EC%3C/text%3E%3C/svg%3E">
+<script>(function(){try{document.documentElement.lang=localStorage.getItem('cq-lang')==='en'?'en':'pt-MZ'}catch(e){}})()</script>
 <script>(function(){try{var t=localStorage.getItem('cq-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="../index.html">&larr; All levels</a>
+  <a class="back" href="../index.html">&larr; <span data-l="pt" lang="pt-MZ">Todos os níveis</span><span data-l="en" lang="en">All levels</span></a>
   <div class="actions">
-    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Theme</button>
-    <button id="mute" class="btn ghost small" type="button" aria-pressed="false">Sound: On</button>
-    <button id="restart" class="btn small" type="button">Restart</button>
+    <button id="lang" class="btn ghost small" type="button" lang="en">EN</button>
+    <button id="theme" class="btn ghost small" type="button" aria-pressed="false">Tema</button>
+    <button id="mute" class="btn ghost small" type="button" aria-pressed="false">Som: ligado</button>
+    <button id="restart" class="btn small" type="button"><span data-l="pt" lang="pt-MZ">Reiniciar</span><span data-l="en" lang="en">Restart</span></button>
   </div>
-  <h1><span class="lv">Level 1</span> Move &amp; Jump</h1>
+  <h1><span class="lv"><span data-l="pt" lang="pt-MZ">Nível 1</span><span data-l="en" lang="en">Level 1</span></span> <span data-l="pt" lang="pt-MZ">Mover e Saltar</span><span data-l="en" lang="en">Move &amp; Jump</span></h1>
 </header>
 <main class="layout">
-  <section class="stage" aria-label="Game">
-    <div class="canvas-wrap"><canvas id="game" width="480" height="272" tabindex="0" role="application" aria-label="Coin Quest level 1: Run, jump and reach the flag. Click the game, then use the keyboard."></canvas></div>
-    <div class="touch" aria-label="Touch controls">
-      <div class="pad"><button class="tbtn" type="button" data-act="left" aria-label="Move left">&larr;</button><button class="tbtn" type="button" data-act="right" aria-label="Move right">&rarr;</button></div>
-      <button class="tbtn jump" type="button" data-act="jump" aria-label="Jump">JUMP</button>
+  <section class="stage" aria-label="Jogo" data-aria-pt="Jogo" data-aria-en="Game">
+    <div class="canvas-wrap"><canvas id="game" width="480" height="272" tabindex="0" role="application" aria-label="Coin Quest nível 1: corre, salta e chega à bandeira. Clica no jogo e usa o teclado." data-aria-pt="Coin Quest nível 1: corre, salta e chega à bandeira. Clica no jogo e usa o teclado." data-aria-en="Coin Quest level 1: Run, jump and reach the flag. Click the game, then use the keyboard."></canvas></div>
+    <div class="touch" aria-label="Controlos de toque" data-aria-pt="Controlos de toque" data-aria-en="Touch controls">
+      <div class="pad"><button class="tbtn" type="button" data-act="left" aria-label="Mover para a esquerda" data-aria-pt="Mover para a esquerda" data-aria-en="Move left">&larr;</button><button class="tbtn" type="button" data-act="right" aria-label="Mover para a direita" data-aria-pt="Mover para a direita" data-aria-en="Move right">&rarr;</button></div>
+      <button class="tbtn jump" type="button" data-act="jump" aria-label="Saltar" data-aria-pt="Saltar" data-aria-en="Jump"><span data-l="pt" lang="pt-MZ">SALTAR</span><span data-l="en" lang="en">JUMP</span></button>
     </div>
     <div id="live" class="live" aria-hidden="true"></div>
-    <div data-controls data-variant="compact" data-note="Drag the sliders in the panel to change how the character moves. Keys work while the game screen is selected: click it if they stop responding."></div>
+    <div data-controls data-variant="compact" data-note-pt="Arrasta os controlos deslizantes no painel para mudar como a personagem se move. As teclas funcionam enquanto o ecrã do jogo estiver seleccionado: clica nele se deixarem de responder." data-note-en="Drag the sliders in the panel to change how the character moves. Keys work while the game screen is selected: click it if they stop responding."></div>
     <p id="status" class="sr-only" role="status" aria-live="polite"></p>
   </section>
   <aside class="learn" aria-labelledby="learn-h">
-    <h2 id="learn-h">What you are learning</h2>
+    <h2 id="learn-h"><span data-l="pt" lang="pt-MZ">O que estás a aprender</span><span data-l="en" lang="en">What you are learning</span></h2>
+    <div data-l="pt" lang="pt-MZ">
+<p>A cada fotograma, o GDevelop verifica os teus <b>eventos</b>. Quando uma <b>condição</b> é verdadeira, as suas <b>acções</b> são executadas. Observa os eventos a acenderem enquanto jogas.</p>
+</div>
+<div data-l="en" lang="en">
     <p>Every frame, GDevelop checks your <b>events</b>. When a <b>condition</b> is true, its <b>actions</b> run. Watch the events light up while you play.</p>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>Eventos</h3><ul class="events">
+<li class="event" data-ev="left"><span class="chip c">Condição</span>A tecla Esquerda está premida<br><span class="chip a">Acção</span>Platformer character: simular o premir da tecla esquerda</li>
+<li class="event" data-ev="right"><span class="chip c">Condição</span>A tecla Direita está premida<br><span class="chip a">Acção</span>Platformer character: simular o premir da tecla direita</li>
+<li class="event" data-ev="jump"><span class="chip c">Condição</span>A tecla Espaço está premida<br><span class="chip a">Acção</span>Platformer character: simular o premir da tecla de salto</li>
+<li class="event" data-ev="air"><span class="chip c">Condição</span>O jogador não está no chão (a saltar ou a cair)<br><span class="chip a">Acção</span>A gravidade continua a puxar o jogador para baixo</li>
+<li class="event" data-ev="flag"><span class="chip c">Condição</span>O jogador colide com a Flag (bandeira)<br><span class="chip a">Acção</span>Mostrar &ldquo;Nível concluído&rdquo;</li></ul>
+</div>
+<div data-l="en" lang="en">
 <h3>Events</h3><ul class="events">
 <li class="event" data-ev="left"><span class="chip c">Condition</span>Left key is pressed<br><span class="chip a">Action</span>Platformer character: simulate left key press</li>
 <li class="event" data-ev="right"><span class="chip c">Condition</span>Right key is pressed<br><span class="chip a">Action</span>Platformer character: simulate right key press</li>
 <li class="event" data-ev="jump"><span class="chip c">Condition</span>Space key is pressed<br><span class="chip a">Action</span>Platformer character: simulate jump key press</li>
 <li class="event" data-ev="air"><span class="chip c">Condition</span>Player is not on the floor (jumping or falling)<br><span class="chip a">Action</span>Gravity keeps pulling the player down</li>
 <li class="event" data-ev="flag"><span class="chip c">Condition</span>Player collides with Flag<br><span class="chip a">Action</span>Show &ldquo;Level complete&rdquo;</li></ul>
+</div>
+<div data-l="pt" lang="pt-MZ">
+<h3>Variáveis</h3><p>Os <span class="chip v">valores em directo</span> por baixo do jogo (speedX, speedY, onFloor) são números que o comportamento Platformer character mantém por ti.</p>
+</div>
+<div data-l="en" lang="en">
 <h3>Variables</h3><p>The <span class="chip v">live values</span> under the game (speedX, speedY, onFloor) are numbers the Platformer character behavior keeps for you.</p>
-<h3>Try it: behavior properties</h3>
+</div>
+<div data-l="pt" lang="pt-MZ"><h3>Experimenta: propriedades do comportamento</h3></div><div data-l="en" lang="en"><h3>Try it: behavior properties</h3></div>
 <div class="sliders">
-<label>Jump speed <input id="sl-jump" type="range" min="300" max="600" step="10"><output id="out-jump"></output></label>
-<label>Gravity <input id="sl-grav" type="range" min="800" max="2400" step="50"><output id="out-grav"></output></label>
-<label>Max speed <input id="sl-speed" type="range" min="60" max="220" step="10"><output id="out-speed"></output></label></div>
-<p class="hint">These match the properties of the <i>Platformer character</i> behavior. <button id="reset-values" class="btn ghost small" type="button">Reset values</button></p>
+<label><span data-l="pt" lang="pt-MZ">Velocidade do salto</span><span data-l="en" lang="en">Jump speed</span> <input id="sl-jump" type="range" min="300" max="600" step="10"><output id="out-jump"></output></label>
+<label><span data-l="pt" lang="pt-MZ">Gravidade</span><span data-l="en" lang="en">Gravity</span> <input id="sl-grav" type="range" min="800" max="2400" step="50"><output id="out-grav"></output></label>
+<label><span data-l="pt" lang="pt-MZ">Velocidade máxima</span><span data-l="en" lang="en">Max speed</span> <input id="sl-speed" type="range" min="60" max="220" step="10"><output id="out-speed"></output></label></div>
+<p class="hint"><span data-l="pt" lang="pt-MZ">Estas correspondem às propriedades do comportamento <i>Platformer character</i>.</span><span data-l="en" lang="en">These match the properties of the <i>Platformer character</i> behavior.</span> <button id="reset-values" class="btn ghost small" type="button"><span data-l="pt" lang="pt-MZ">Repor valores</span><span data-l="en" lang="en">Reset values</span></button></p>
+<div data-l="pt" lang="pt-MZ">
+<h3>A tua vez no GDevelop</h3>
+<ul>
+<li>Dá ao teu Player o comportamento <b>Platformer character</b> e ao chão o comportamento <b>Platform</b>.</li>
+<li>Ajusta a gravidade (Gravity), a velocidade do salto (Jump speed) e a velocidade máxima (Max speed) até a sensação ser boa.</li>
+<li>Adiciona uma Flag e um evento: Player collides with Flag &rarr; mudar de cena.</li></ul>
+</div>
+<div data-l="en" lang="en">
 <h3>Your turn in GDevelop</h3><ul>
 <li>Give your Player the <b>Platformer character</b> behavior and your ground the <b>Platform</b> behavior.</li>
 <li>Tune Gravity, Jump speed and Max speed until it feels good.</li>
 <li>Add a Flag and an event: Player collides with Flag &rarr; change scene.</li></ul>
+</div>
   </aside>
 </main>
 <script src="../js/logic.js"></script>
 <script src="../js/levels.js"></script>
+<script src="../js/i18n.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/world.js"></script>
 <script src="../js/ui.js"></script>

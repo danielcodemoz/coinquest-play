@@ -155,4 +155,84 @@ t('hero sprites are well formed', () => {
   assert.strictEqual(rows.length, 26, 'found ' + rows.length + ' valid 12-wide rows (10 head/body + 4x4 legs)');
 });
 
+// ---- language (PT-MZ default, EN toggle) ----
+const I = require('../js/i18n.js');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+
+t('i18n: Portuguese is the default; pt-* and en-* normalise; junk is ignored', () => {
+  assert.strictEqual(I.DEFAULT, 'pt');
+  assert.strictEqual(I.get(), 'pt');
+  ['pt', 'PT', 'pt-MZ', 'pt-PT', 'pt_BR'].forEach(v => assert.strictEqual(I.normalize(v), 'pt', v));
+  ['en', 'EN', 'en-US', 'en-GB'].forEach(v => assert.strictEqual(I.normalize(v), 'en', v));
+  [null, undefined, '', 'fr', 'dark', 'p'].forEach(v => assert.strictEqual(I.normalize(v), null, String(v)));
+  assert.strictEqual(I.htmlLang('pt'), 'pt-MZ');
+  assert.strictEqual(I.htmlLang('en'), 'en');
+});
+
+t('i18n: t() fills {vars}, falls back to the key, and every dictionary entry has PT and EN', () => {
+  assert.strictEqual(I.t('jumps_used', { n: 3 }, 'pt'), 'Saltos usados: 3');
+  assert.strictEqual(I.t('jumps_used', { n: 3 }, 'en'), 'Jumps used: 3');
+  assert.strictEqual(I.t('coins_of', { a: 2 }, 'en'), '2 of {b} coins', 'missing var is left visible, not "undefined"');
+  assert.strictEqual(I.t('no_such_key'), 'no_such_key');
+  Object.keys(I.DICT).forEach(k => {
+    const e = I.DICT[k];
+    assert.ok(e.pt && e.en, k + ' needs pt and en');
+    const vars = s => (s.match(/\{\w+\}/g) || []).sort().join();
+    assert.strictEqual(vars(e.pt), vars(e.en), k + ': same {placeholders} in both languages');
+  });
+});
+
+t('i18n: set() remembers the choice, notifies once per change, rejects unknown languages', () => {
+  const saved = {};
+  global.localStorage = { getItem: k => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = v; } };
+  try {
+    let calls = [];
+    I.onChange(l => calls.push(l));
+    assert.strictEqual(I.set('en'), 'en');
+    assert.strictEqual(saved['cq-lang'], 'en');
+    assert.strictEqual(I.t('start'), 'START');
+    I.set('en');                                              // same language: no second notification
+    assert.strictEqual(I.set('xx'), 'en', 'unknown language ignored');
+    assert.strictEqual(I.set('pt-MZ'), 'pt');
+    assert.strictEqual(saved['cq-lang'], 'pt');
+    assert.strictEqual(I.t('start'), 'INICIAR');
+    assert.deepStrictEqual(calls, ['en', 'pt']);
+  } finally { delete global.localStorage; }
+  assert.doesNotThrow(() => I.set('pt'), 'no localStorage (private mode) must not throw');
+});
+
+t('pages: Portuguese by default, every text has both languages, scripts load in order', () => {
+  const pages = ['index.html'].concat(fs.readdirSync(path.join(ROOT, 'games')).filter(f => f.endsWith('.html')).map(f => 'games/' + f));
+  assert.strictEqual(pages.length, 6);
+  pages.forEach(p => {
+    const h = fs.readFileSync(path.join(ROOT, p), 'utf8');
+    assert.ok(/<html lang="pt-MZ">/.test(h), p + ': <html lang="pt-MZ">');
+    assert.ok(/id="lang"/.test(h), p + ': language toggle');
+    assert.ok(/localStorage\.getItem\('cq-lang'\)/.test(h), p + ': early lang script (no flash)');
+    const count = l => (h.match(new RegExp('data-l="' + l + '"', 'g')) || []).length;
+    assert.ok(count('pt') > 5 && count('pt') === count('en'), p + ': data-l pt/en pairs (' + count('pt') + '/' + count('en') + ')');
+    const aria = a => (h.match(new RegExp('data-aria-' + a + '=', 'g')) || []).length;
+    assert.strictEqual(aria('pt'), aria('en'), p + ': data-aria pt/en pairs');
+    assert.strictEqual((h.match(/data-note-pt=/g) || []).length, (h.match(/data-note-en=/g) || []).length, p + ': notes');
+    assert.ok(!/data-note="/.test(h), p + ': no English-only data-note left');
+    if (p !== 'index.html') {
+      const i = h.indexOf('js/i18n.js'), e = h.indexOf('js/engine.js');
+      assert.ok(i > 0 && i < e, p + ': i18n.js before engine.js');
+      assert.ok(/<title data-pt="[^"]+" data-en="[^"]+">/.test(h), p + ': title in both languages');
+      // slider ids must be unique (they sit outside the duplicated PT/EN blocks)
+      (h.match(/ id="[^"]+"/g) || []).forEach((x, _, all) => assert.strictEqual(all.filter(y => y === x).length, 1, p + ': duplicate' + x));
+    }
+  });
+});
+
+t('code: every CQI18N.t(key) used in the scripts exists in the dictionary', () => {
+  const dir = path.join(ROOT, 'js');
+  fs.readdirSync(dir).filter(f => f.endsWith('.js')).forEach(f => {
+    const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    [...src.matchAll(/(?:CQI18N\.t|\bT)\('(\w+)'/g)].forEach(m => assert.ok(I.DICT[m[1]], f + ' uses unknown key ' + m[1]));
+  });
+});
+
 console.log('\n' + n + ' tests passed');

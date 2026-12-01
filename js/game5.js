@@ -48,8 +48,8 @@
     if (r === 'win') {
       state.stars = L.starRating(state.coins, state.totalCoins, state.lives, state.maxLives);
       CQ.progress.complete('5', state.stars); CQ.audio.win();
-      document.getElementById('status').textContent = 'You win!';
-    } else { CQ.audio.lose(); document.getElementById('status').textContent = 'Game over'; }
+      document.getElementById('status').textContent = CQI18N.t('you_win');
+    } else { CQ.audio.lose(); document.getElementById('status').textContent = CQI18N.t('game_over'); }
   }
 
   function button(ctx, b, label, hot) {
@@ -68,23 +68,23 @@
     CQ.art.hero(ctx, { x: 90, y: 218 + by * 0 - Math.abs(Math.sin(tms * 3)) * 18, w: 10, h: 14, vx: 0, onGround: true, facing: 1 }, tms);
     CQ.art.slime(ctx, { x: 370, y: 220, w: 14, h: 12, dir: -1, alive: true, squash: 0 }, tms);
     CQ.text(ctx, 'COIN QUEST', CQ.W / 2, 40 + by, { size: 44, align: 'center', color: '#fde047' });
-    CQ.text(ctx, 'Final level: everything together', CQ.W / 2, 94, { size: 14, align: 'center' });
-    button(ctx, BTN.start, 'START', true);
-    button(ctx, BTN.sound, 'Sound: ' + (CQ.audio.muted ? 'Off' : 'On'), false);
-    CQ.text(ctx, 'Enter / Space / tap Jump to start', CQ.W / 2, 228 - 2, { size: 11, align: 'center', bold: false });
+    CQ.text(ctx, CQI18N.t('final_level'), CQ.W / 2, 94, { size: 14, align: 'center' });
+    button(ctx, BTN.start, CQI18N.t('start'), true);
+    button(ctx, BTN.sound, CQI18N.t(CQ.audio.broken ? 'sound_na' : CQ.audio.muted ? 'sound_off' : 'sound_on'), false);
+    CQ.text(ctx, CQI18N.t('menu_hint'), CQ.W / 2, 228 - 2, { size: 11, align: 'center', bold: false });
   }
 
   function drawEnd(ctx, win) {
     ctx.fillStyle = 'rgba(15,23,42,0.55)'; ctx.fillRect(0, 0, CQ.W, CQ.H);
     CQ.panel(ctx, 90, 56, 300, 176, 0.94);
-    CQ.text(ctx, win ? 'You win!' : 'Game over', CQ.W / 2, 66, { size: 28, align: 'center', color: win ? '#fbbf24' : '#f87171' });
-    CQ.text(ctx, 'Score: ' + state.score, CQ.W / 2, 104, { size: 16, align: 'center', color: '#fde047' });
+    CQ.text(ctx, win ? CQI18N.t('you_win') : CQI18N.t('game_over'), CQ.W / 2, 66, { size: 28, align: 'center', color: win ? '#fbbf24' : '#f87171' });
+    CQ.text(ctx, CQI18N.t('score_n', { n: state.score }), CQ.W / 2, 104, { size: 16, align: 'center', color: '#fde047' });
     if (win) {
       for (var i = 0; i < 3; i++) CQ.art.star(ctx, 210 + i * 30, 142, 12, i < state.stars);
-      CQ.text(ctx, 'Coins ' + state.coins + '/' + state.totalCoins + '   Time left ' + L.formatTime(state.timeLeft), CQ.W / 2, 160, { size: 12, align: 'center', bold: false });
-    } else CQ.text(ctx, state.timeLeft <= 0 ? "Time's up!" : 'Out of lives!', CQ.W / 2, 134, { size: 14, align: 'center' });
-    button(ctx, BTN.again, 'Play again', true);
-    button(ctx, BTN.menu, 'Menu', false);
+      CQ.text(ctx, CQI18N.t('coins_time', { a: state.coins, b: state.totalCoins, t: L.formatTime(state.timeLeft) }), CQ.W / 2, 160, { size: 12, align: 'center', bold: false });
+    } else CQ.text(ctx, state.timeLeft <= 0 ? CQI18N.t('times_up') : CQI18N.t('out_of_lives'), CQ.W / 2, 134, { size: 14, align: 'center' });
+    button(ctx, BTN.again, CQI18N.t('play_again'), true);
+    button(ctx, BTN.menu, CQI18N.t('menu'), false);
   }
 
   CQ.boot({
@@ -123,7 +123,7 @@
       CQ.hud.score(ctx, state.score, 10, 28);
       CQ.hud.coins(ctx, state.coins, state.totalCoins, 10, 48);
       CQ.text(ctx, L.formatTime(state.timeLeft), CQ.W / 2, 6, { size: 22, align: 'center', color: state.timeLeft <= 10 ? '#f87171' : '#fff' });
-      if (ev.go > 0) CQ.text(ctx, 'GO!', CQ.W / 2, 90, { size: 40, align: 'center', color: '#fde047' });
+      if (ev.go > 0) CQ.text(ctx, CQI18N.t('go'), CQ.W / 2, 90, { size: 40, align: 'center', color: '#fde047' });
       if (scene === 'win') drawEnd(ctx, true);
       else if (scene === 'lose') drawEnd(ctx, false);
     }

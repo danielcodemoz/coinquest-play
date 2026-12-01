@@ -16,25 +16,27 @@
                     x.font = 'bold 12px sans-serif'; x.fillStyle = '#1e1b4b'; x.fillText('0:30', 8, 14); }
     if (id === 5) { CQ.art.star(x, 24, 22, 15, true); }
   }
-  for (var i = 1; i <= 5; i++) {
-    icon(i);
-    var s = done[i] || 0, card = document.getElementById('card' + i), st = document.getElementById('stars' + i);
-    if (s && card) { card.classList.add('done'); }
-    if (st) {
-      var h = '';
-      for (var k = 1; k <= 3; k++) h += k <= s ? '&#9733;' : '<span class="off">&#9733;</span>';
-      st.innerHTML = s ? h : '';
-      st.setAttribute('aria-label', s ? s + ' of 3 stars' : 'Not played yet');
+  // progress text and star labels follow the chosen language (PT-MZ by default)
+  function render() {
+    var T = CQI18N.t, total = 0;
+    for (var i = 1; i <= 5; i++) {
+      var s = done[i] || 0, card = document.getElementById('card' + i), st = document.getElementById('stars' + i);
+      if (s && card) { card.classList.add('done'); total++; }
+      if (st) {
+        var h = '';
+        for (var k = 1; k <= 3; k++) h += k <= s ? '&#9733;' : '<span class="off">&#9733;</span>';
+        st.innerHTML = s ? h : '';
+        st.setAttribute('aria-label', s ? T('stars_of', { n: s }) : T('not_played'));
+      }
     }
+    var pt = document.getElementById('prog-text'), pf = document.getElementById('prog-fill'), pb = document.getElementById('prog');
+    if (pt) pt.textContent = T('levels_done', { n: total }) + (total === 5 ? T('well_played') : '');
+    if (pf) pf.style.width = (total * 20) + '%';
+    if (pb) pb.setAttribute('aria-valuenow', total);
   }
-
-  // overall progress
-  var total = 0;
-  for (var j = 1; j <= 5; j++) if (done[j]) total++;
-  var pt = document.getElementById('prog-text'), pf = document.getElementById('prog-fill'), pb = document.getElementById('prog');
-  if (pt) pt.textContent = total + ' of 5 levels done' + (total === 5 ? ' - well played!' : '');
-  if (pf) pf.style.width = (total * 20) + '%';
-  if (pb) pb.setAttribute('aria-valuenow', total);
+  for (var i = 1; i <= 5; i++) icon(i);
+  render();
+  CQI18N.onChange(render);
 
   // banner
   var b = document.getElementById('banner');

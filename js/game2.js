@@ -15,7 +15,7 @@
         flash = 0.3; CQ.audio.coin();
         if (L.collectCoin(state, 10)) {
           done = true; world.frozen = true; CQ.audio.win(); CQ.progress.complete('2', 3);
-          document.getElementById('status').textContent = 'All coins collected!';
+          document.getElementById('status').textContent = CQI18N.t('all_coins_msg');
         }
       }
     } });
@@ -36,7 +36,7 @@
       world.draw(ctx);
       CQ.hud.score(ctx, state.score, 10, 8);
       CQ.hud.coins(ctx, state.coins, state.totalCoins, 10, 28);
-      if (done) CQ.overlay(ctx, 'All coins!', ['Final score: ' + state.score, state.coins + ' of ' + state.totalCoins + ' coins']);
+      if (done) CQ.overlay(ctx, CQI18N.t('all_coins'), [CQI18N.t('final_score', { n: state.score }), CQI18N.t('coins_of', { a: state.coins, b: state.totalCoins })]);
     }
   });
 })();

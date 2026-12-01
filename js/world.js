@@ -132,7 +132,7 @@
       CQ.text(ctx, got + (total ? ' / ' + total : ''), x + 16, y - 1, { size: 13 });
     },
     score: function (ctx, score, x, y, align) {
-      CQ.text(ctx, 'Score ' + score, x, y, { size: 14, align: align || 'left', color: '#fde047' });
+      CQ.text(ctx, CQI18N.t('hud_score', { n: score }), x, y, { size: 14, align: align || 'left', color: '#fde047' });
     }
   };
 })();

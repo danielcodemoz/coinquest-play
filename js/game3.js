@@ -10,7 +10,7 @@
   function lose() {
     if (!state.over) return;
     done = true; result = 'lose'; world.frozen = true; CQ.audio.lose();
-    document.getElementById('status').textContent = 'Game over';
+    document.getElementById('status').textContent = CQI18N.t('game_over');
   }
 
   function reset() {
@@ -32,7 +32,7 @@
         if (done) return;
         done = true; result = 'win'; world.frozen = true; CQ.audio.win();
         CQ.progress.complete('3', L.starRating(state.coins, state.totalCoins, state.lives, state.maxLives));
-        document.getElementById('status').textContent = 'Level complete!';
+        document.getElementById('status').textContent = CQI18N.t('level_complete');
       }
     } });
     state.totalCoins = world.coins.length;
@@ -54,9 +54,9 @@
       CQ.hud.coins(ctx, state.coins, state.totalCoins, 10, 48);
       if (done && result === 'win') {
         var stars = L.starRating(state.coins, state.totalCoins, state.lives, state.maxLives);
-        CQ.overlay(ctx, 'Level complete!', ['Score: ' + state.score, '', ''], null);
+        CQ.overlay(ctx, CQI18N.t('level_complete'), [CQI18N.t('score_n', { n: state.score }), '', ''], null);
         for (var i = 0; i < 3; i++) CQ.art.star(ctx, 210 + i * 30, 150, 12, i < stars);
-      } else if (done) CQ.overlay(ctx, 'Game over', ['Score: ' + state.score, 'Stomp the slimes from above!']);
+      } else if (done) CQ.overlay(ctx, CQI18N.t('game_over'), [CQI18N.t('score_n', { n: state.score }), CQI18N.t('stomp_hint')]);
     }
   });
 })();

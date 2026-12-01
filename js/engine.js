@@ -43,6 +43,10 @@
     endFrame: function () { pressed.jump = false; pressed.action = false; },
     clear: function () {
       ['left', 'right', 'jump', 'action'].forEach(function (a) { kb[a] = {}; tc[a] = false; });
+      // also un-highlight on-screen buttons, so none looks stuck after a lost touch / tab switch
+      try {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-act].on'), function (b) { b.classList.remove('on'); b._pid = null; });
+      } catch (x) { /* ignore */ }
     }
   };
 
@@ -69,19 +73,27 @@
     if (a) { kb[a][e.code] = false; if (e.code === 'Space') kb.action.Space = false; }
   });
   window.addEventListener('blur', function () { CQ.input.clear(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) CQ.input.clear(); });
   }
 
   function wireTouch() {
     var btns = document.querySelectorAll('[data-act]');
     Array.prototype.forEach.call(btns, function (b) {
       var a = b.getAttribute('data-act');
+      // One finger owns a button at a time: a second finger lifting must not release it.
       function down(e) {
         e.preventDefault(); CQ.audio.unlock();
+        if (b._pid != null && b._pid !== e.pointerId && tc[a]) return;
+        b._pid = e.pointerId;
         try { b.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
         if (!tc[a]) press(a);
         tc[a] = true; b.classList.add('on');
       }
-      function up(e) { e.preventDefault(); tc[a] = false; b.classList.remove('on'); }
+      function up(e) {
+        e.preventDefault();
+        if (b._pid != null && e.pointerId !== undefined && e.pointerId !== b._pid) return;
+        b._pid = null; tc[a] = false; b.classList.remove('on');
+      }
       b.addEventListener('pointerdown', down);
       b.addEventListener('pointerup', up);
       b.addEventListener('pointercancel', up);
@@ -101,31 +113,47 @@
 
   // ---------- audio (WebAudio, everything generated) ----------
   CQ.audio = (function () {
-    var ctx = null, master = null, muted = CQ.store.get('muted', false);
+    // Every call is safe: if the browser has no WebAudio, blocks it, or throws, the game just stays silent.
+    var ctx = null, master = null, muted = CQ.store.get('muted', false), broken = false;
     var music = { timer: null, next: 0, step: 0, on: false };
+    function fail() {
+      if (broken) return null;
+      broken = true; ctx = null; master = null;
+      if (music.timer) { clearInterval(music.timer); music.timer = null; } music.on = false;
+      try { if (api.onBroken) api.onBroken(); } catch (e) { /* ignore */ }
+      return null;
+    }
     function ensure() {
-      if (!ctx) {
-        var C = window.AudioContext || window.webkitAudioContext;
-        if (!C) return null;
-        try { ctx = new C(); } catch (e) { return null; }
-        master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
-      }
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
-      return ctx;
+      if (broken) return null;
+      try {
+        if (!ctx) {
+          var C = window.AudioContext || window.webkitAudioContext;
+          if (!C) return fail();
+          ctx = new C();
+          master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
+        }
+        if (ctx.state === 'closed') return fail();
+        if (ctx.state === 'suspended' && ctx.resume) {   // blocked until a tap/key: ask again, ignore a refusal
+          var r = ctx.resume(); if (r && typeof r.catch === 'function') r.catch(function () { /* still blocked */ });
+        }
+        return ctx;
+      } catch (e) { return fail(); }
     }
     function tone(f0, dur, o) {
       o = o || {};
-      if (muted) return;
-      var c = ensure(); if (!c) return;
-      var t = c.currentTime + (o.delay || 0);
-      var osc = c.createOscillator(), g = c.createGain();
-      osc.type = o.type || 'square';
-      osc.frequency.setValueAtTime(f0, t);
-      if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + dur);
-      g.gain.setValueAtTime(o.vol || 0.3, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(g); g.connect(master);
-      osc.start(t); osc.stop(t + dur + 0.03);
+      if (muted || broken) return;
+      try {
+        var c = ensure(); if (!c) return;
+        var t = c.currentTime + (o.delay || 0);
+        var osc = c.createOscillator(), g = c.createGain();
+        osc.type = o.type || 'square';
+        osc.frequency.setValueAtTime(f0, t);
+        if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + dur);
+        g.gain.setValueAtTime(o.vol || 0.3, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g); g.connect(master);
+        osc.start(t); osc.stop(t + dur + 0.03);
+      } catch (e) { /* a failed sound must never stop the game */ }
     }
     function midi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
     var MEL = [72, -1, 76, 79, 76, -1, 79, -1, 74, -1, 77, 81, 77, -1, 81, -1,
@@ -133,7 +161,8 @@
     var BASS = [48, -1, 55, -1, 50, -1, 57, -1, 52, -1, 59, -1, 48, -1, 43, -1,
                 48, -1, 55, -1, 50, -1, 57, -1, 52, -1, 59, -1, 48, -1, 43, -1];
     function pump() {
-      var c = ensure(); if (!c || !music.on) return;
+      if (!music.on || muted) return;
+      var c = ensure(); if (!c) return;
       var spb = 60 / 140 / 2;
       if (music.next < c.currentTime) music.next = c.currentTime + 0.05;
       while (music.next < c.currentTime + 0.3) {
@@ -148,6 +177,8 @@
     var api = {
       unlock: function () { if (!muted) ensure(); },
       get muted() { return muted; },
+      get broken() { return broken; },
+      onBroken: null,
       setMuted: function (m) { muted = !!m; CQ.store.set('muted', muted); },
       tone: tone,
       jump: function () { tone(280, 0.14, { to: 640, vol: 0.22 }); },
@@ -161,9 +192,9 @@
                          tone(1047, 0.5, { delay: 0.5, vol: 0.22 }); },
       lose: function () { [440, 370, 294, 220].forEach(function (f, i) { tone(f, 0.25, { delay: i * 0.18, type: 'triangle', vol: 0.28 }); }); },
       musicStart: function () {
-        if (music.on) return;
+        if (music.on || broken || muted) return;
         music.on = true; music.step = 0; music.next = 0;
-        pump(); music.timer = setInterval(pump, 100);
+        pump(); if (music.on) music.timer = setInterval(pump, 100);
       },
       musicStop: function () { music.on = false; clearInterval(music.timer); music.timer = null; }
     };
@@ -338,7 +369,7 @@
     CQ.panel(ctx, 90, y, W - 180, h, 0.92);
     CQ.text(ctx, title, W / 2, y + 14, { size: 24, align: 'center', color: color || '#fbbf24' });
     lines.forEach(function (l, i) { CQ.text(ctx, l, W / 2, y + 48 + i * 18, { size: 13, align: 'center', bold: false }); });
-    CQ.text(ctx, hint || 'Tap here, press R or use Restart', W / 2, y + h - 22, { size: 11, align: 'center', color: '#94a3b8', bold: false });
+    CQ.text(ctx, hint || CQI18N.t('overlay_hint'), W / 2, y + h - 22, { size: 11, align: 'center', color: '#94a3b8', bold: false });
   };
 
   // ---------- particles ----------
@@ -398,7 +429,7 @@
       CQ.input.clear(); evState = {};
       Array.prototype.forEach.call(document.querySelectorAll('[data-ev]'), function (e) { e.classList.remove('fire'); });
       game.reset(); CQ.audio.click();
-      var status = document.getElementById('status'); if (status) status.textContent = 'Game restarted';
+      var status = document.getElementById('status'); if (status) status.textContent = CQI18N.t('restarted');
     }
     var rb = document.getElementById('restart');
     if (rb) rb.addEventListener('click', function (e) { restart(); if (e.detail > 0) focusGame(); });
@@ -407,8 +438,10 @@
     var mb = document.getElementById('mute');
     function paintMute() {
       if (!mb) return;
-      mb.textContent = 'Sound: ' + (CQ.audio.muted ? 'Off' : 'On');
-      mb.setAttribute('aria-pressed', CQ.audio.muted ? 'true' : 'false');
+      var na = CQ.audio.broken;
+      mb.textContent = CQI18N.t(na ? 'sound_na' : CQ.audio.muted ? 'sound_off' : 'sound_on');
+      mb.setAttribute('aria-pressed', CQ.audio.muted || na ? 'true' : 'false');
+      mb.setAttribute('title', na ? CQI18N.t('sound_na_msg') : '');
     }
     function toggleMute() {
       CQ.audio.setMuted(!CQ.audio.muted);
@@ -420,6 +453,11 @@
     if (mb) mb.addEventListener('click', function (e) { toggleMute(); if (e.detail > 0) focusGame(); });
     CQ.onKey('KeyM', toggleMute);
     paintMute();
+    CQ.audio.onBroken = function () {   // browser has no (or refuses) WebAudio: say so once, keep playing
+      paintMute();
+      var st = document.getElementById('status'); if (st) st.textContent = CQI18N.t('sound_na_msg');
+    };
+    CQI18N.onChange(paintMute);
 
     CQ.onTap(canvas, function (x, y) {
       if (game.tap) game.tap(x, y); else if (game.ended && game.ended()) restart();
