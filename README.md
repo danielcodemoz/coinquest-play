@@ -24,7 +24,7 @@ Keys only control the game while the game screen is selected. If you click Resta
 Next to every game, **What you are learning** shows the GDevelop events (condition + action) lighting up as you play, plus a short "Your turn in GDevelop" list.
 
 ## For teachers / developers
-- Static site: open `index.html` or run `python3 -m http.server` and visit http://localhost:8000. No build step, no external assets.
+- Static site: run `node test/preview.cjs` and visit http://localhost:8000. The preview supports the same explicit friendly lesson URLs as production; opening `index.html` directly is no longer supported for navigation. No build step, no external assets. Legacy `.html` files remain in place for old links.
 - Tests: `npm test` (needs only Node): game logic and physics, keyboard handling, and the one-outcome rule for game over vs flag.
 - Code map: `js/logic.js` (pure logic), `js/levels.js` (levels as text), `js/engine.js` (loop, input, sound, art), `js/world.js` (shared world), `js/game1..5.js` (rules per level), `js/ui.js` (theme toggle and the Controls card).
 - Progress (stars) is stored only in the browser's localStorage. No accounts, no tracking.
